@@ -1,16 +1,46 @@
 <!doctype html>
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  
 </head>
+
 <body>
-  <h1>Login</h1>
-  <form action="/login" method="post">
-    <label for="username">Username:</label>
-    <input type="text" id="username" name="username" required /><br /><br />
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="password" required /><br /><br />
-    <input type="submit" value="Login" />
-  </form>
+  <section class="section is-large has-background-primary-light">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-one-third">
+          <div class="box  has-background-success-light" style="min-height: 400px;">
+            <h1 class="title has-text-centered m-6">로그인</h1>
+            <form action="/login" method="post">
+              <div class="field">
+                <div class="control">
+                  <input class="input" type="text" name="username" placeholder="이메일" required>
+                </div>
+              </div>
+              <div class="field">
+                <div class="control">
+                  <input class="input mb-5" type="password" name="password" placeholder="비밀번호" required>
+                </div>
+              </div>
+              <div class="field">
+                <div class="control">
+                  <button class="button is-success is-fullwidth mb-5">로그인</button>
+                </div>
+              </div>
+              <div class="field">
+                <div class="control">
+                  <a href="/signup" class="button is-success is-outlined is-fullwidth mb-5">회원가입</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </body>
