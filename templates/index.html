@@ -1,57 +1,48 @@
-<!doctype html>
-<html lang="ko">
+<!DOCTYPE html>
+<html>
   <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
+    <title>Jungle VS</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   </head>
-
   <body>
-    <h1>안녕하세요, Flask!</h1>
-    <p>이것은 Flask로 만든 웹 페이지입니다.</p>
+    <h1>안녕하세요, {{ user_info.nickname }}님!</h1>
+    <hr />
+    {% for topic in topics %}
+      <div style="border: 1px solid #ddd; padding: 20px; margin-bottom: 20px;">
+        <h3>{{ topic.left_item }} ({{ topic.left_count }}) VS {{ topic.right_item }} ({{ topic.right_count }})</h3>
+        <button onclick="vote('{{ topic._id }}', 'left')">{{ topic.left_item }} 선택</button>
+        <button onclick="vote('{{ topic._id }}', 'right')">{{ topic.right_item }} 선택</button>
 
-    {% for i in range(5) %}
-    <p>{{ i }}번째 반복입니다.</p>
+        <div style="margin-top:15px;">
+          <input type="text" id="input-{{ topic._id }}" placeholder="의견을 남겨주세요" />
+          <button onclick="comment('{{ topic._id }}')">댓글 달기</button>
+        </div>
+      </div>
     {% endfor %}
 
-    <p>hello {{ name }}</p>
-
-    {% if name == '김' %}
-    <p>안녕하세요, {{ name }}님!</p>
-    {% else %}
-    <p>안녕하세요, 방문자님!</p>
-    {% endif %}
-
-    <button onclick="getTitle()">test button</button>
-
-    <form action="/post_title" method="post">
-      <label for="left">left:</label>
-      <input type="text" id="left" name="left" required /><br /><br />
-      <label for="right">right:</label>
-      <input type="text" id="right" name="right" required /><br /><br />
-      <input type="submit" value="post_title" />
-    </form>
-
-    <!-- 이 부분은 절대 지우지 마세요. -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- 이 부분은 절대 지우지 마세요. -->
-
     <script>
-      function getTitle() {
+      function vote(tid, opt) {
         $.ajax({
-          type: "GET",
-          url: "/get_title",
-          data: {},
-          success: function (response) {
-            alert(response);
-          },
-          error: function (error) {
-            console.error("Error:", error);
-          },
-        });
+          type: 'POST',
+          url: '/api/vote',
+          data: { topic_id: tid, option: opt },
+          success: function (res) {
+            alert(res.msg)
+            window.location.reload()
+          }
+        })
+      }
+      function comment(tid) {
+        let txt = $(`#input-${tid}`).val()
+        $.ajax({
+          type: 'POST',
+          url: '/api/comment',
+          data: { topic_id: tid, comment: txt },
+          success: function () {
+            alert('댓글 등록!')
+            window.location.reload()
+          }
+        })
       }
     </script>
   </body>
