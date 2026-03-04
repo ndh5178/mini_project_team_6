@@ -35,9 +35,20 @@ def token_required(f):
 
 
 @app.route('/')
+<<<<<<< Updated upstream
 @token_required
 def home(decoded):
     return render_template('index.html', name=decoded['username'])
+=======
+<<<<<<< Updated upstream
+def home():
+    return render_template('index.html', name='김준혁')
+=======
+# @token_required
+def home(decoded):
+    return render_template('index.html')
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 
 @app.route('/vsComp')
 def vsComp():
@@ -47,14 +58,19 @@ def vsComp():
 def login():
     return render_template('login.html')
 
+<<<<<<< Updated upstream
 @app.route('/makeTopic')
 def topic():
     return render_template('makeTopic.html')
 
+=======
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
 @app.route('/login', methods=['POST'])
 def login_post():
     username = request.form['username']
     password = request.form['password']
+<<<<<<< Updated upstream
 
     user = db.user.find_one({'username': username})
 
@@ -76,10 +92,51 @@ def login_post():
         return response
 
     return '로그인 실패'
+=======
+    # 여기서 실제 로그인 로직을 구현해야 합니다.
+    if username == 'admin' and password == 'password':
+        return '로그인 성공'
+    else:
+        return '로그인 실패'
+=======
+@app.route('/makeTopic')
+def topic():
+    return render_template('makeTopic.html')
+
+# @app.route('/login', methods=['POST'])
+# def login_post():
+#     username = request.form['username']
+#     password = request.form['password']
+
+#     user = db.user.find_one({'username': username})
+
+#     if user and user['password'] == password:
+
+#         token = jwt.encode({
+#             'user_id': str(user['_id']),
+#             'username': user['username'],
+#             'exp': datetime.utcnow() + timedelta(seconds=10)
+#         }, SECRET_KEY, algorithm='HS256')
+
+#         response = make_response(redirect('/'))
+#         response.set_cookie(
+#             'token',
+#             token,
+#             httponly=True   # 🔥 보안 핵심
+#         )
+
+#         return response
+
+#     return '로그인 실패'
+>>>>>>> Stashed changes
 
 
 
 
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
     
 @app.route('/signup')
 def signup():

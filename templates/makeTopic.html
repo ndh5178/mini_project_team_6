@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    />
+    <style>
+      .field div {
+        display: inline-block;
+        margin: 10px;
+      }
+
+      .field label {
+        display: inline-block;
+        margin: 10px;
+        font-weight: bold;
+      }
+
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero is-fullheight has-background-primary-light">
+      <div class="hero-body">
+        <div class="container has-text-centered">
+          <h1 class="title">Make a Topic</h1>
+          <div class="field">
+            <label class="left">Left</label>
+            <div class="control">
+              <input class="input" type="text" placeholder="Text input" />
+            </div>
+            <label class="vs">VS</label>
+            <div class="control">
+              <input class="input" type="text" placeholder="Text input" />
+            </div>
+            <label class="right">Right</label>
+          </div>
+
+          <button onclick="makeTopic('left', 'right', 'user1')">
+            Make Topic
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function makeTopic(left, right, username) {
+        $.ajax({
+          type: "POST",
+          url: "/make_topic",
+          data: { left: left, right: right, username: username },
+          success: function (response) {
+            alert(response.msg);
+          },
+          error: function (error) {
+            console.error("Error:", error);
+          },
+        });
+      }
+    </script>
+  </body>
+</html>
